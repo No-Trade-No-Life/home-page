@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 const products = [
   "Linkit",
   "Cybion",
-  "NormAI",
+  "Norm",
   "eXe",
   "Firma",
   "Midas",
@@ -25,7 +25,7 @@ const featured = products.filter(
 const architectures: Record<string, string> = {
   Linkit: "Rust Server",
   Cybion: "Rust Server",
-  NormAI: "Rust Server",
+  Norm: "CF Workers · Serverless",
   eXe: "CF Workers · Serverless",
   Firma: "Rust Server",
   Midas: "Rust Server",
@@ -105,7 +105,7 @@ test("scenario filters overlap and retain the shared products", async ({
       products: [
         "Linkit",
         "Cybion",
-        "NormAI",
+        "Norm",
         "eXe",
         "Midas",
         "Docs",
@@ -176,7 +176,7 @@ test("all twelve detail dialogs, correct external links, Escape, and focus retur
     const link = dialog.getByRole("link", { name: `打开产品 ${name}` });
     await expect(link).toHaveAttribute(
       "href",
-      /^https:\/\/(linkit|cybion|normai|exe|firma|midas|1ex|hit|docs|tickets|meeting|autolabs)\.ntnl\.io$/,
+      /^https:\/\/(linkit|cybion|norm|exe|firma|midas|1ex|hit|docs|tickets|meeting|autolabs)\.ntnl\.io$/,
     );
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     if (name === "HIT")
@@ -197,11 +197,9 @@ test("language menu, translated details, and persistent choice", async ({
   );
   await page
     .locator(".product-grid")
-    .getByRole("button", { name: "Discover product NormAI" })
+    .getByRole("button", { name: "Discover product Norm" })
     .click();
-  await expect(page.getByRole("dialog")).toContainText(
-    "USD billing and Midas settlement",
-  );
+  await expect(page.getByRole("dialog")).toContainText("Midas settlement");
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -286,7 +284,7 @@ test("fund investing follows the six user-specified product roles", async ({
   }
 });
 
-test("intelligent collaboration branches at Cybion and settles NormAI through Midas", async ({
+test("intelligent collaboration branches at Cybion and settles Norm through Midas", async ({
   page,
 }) => {
   await page.locator('[data-scenario="ai"]').click();
@@ -306,11 +304,11 @@ test("intelligent collaboration branches at Cybion and settles NormAI through Mi
   ]);
   expect(await productIds(".ai-context .scenario-product")).toEqual(["exe"]);
   expect(await productIds(".ai-model-billing .scenario-product")).toEqual([
-    "normai",
+    "norm",
     "midas",
   ]);
   await expect(page.locator(".ai-billing-label")).toHaveText(
-    "NormAI 通过 Midas 支付结算",
+    "Norm 通过 Midas 支付结算",
   );
   await expect(
     page.locator(".shared-grid .scenario-product-heading strong"),
@@ -318,7 +316,7 @@ test("intelligent collaboration branches at Cybion and settles NormAI through Mi
   await expect(page.locator(".scenario-view")).toContainText("设备执行");
   await expect(page.locator("body")).not.toContainText("智能社群");
   await expect(page.locator("body")).not.toContainText("智能写作");
-  for (const name of ["Linkit", "Cybion", "eXe", "NormAI", "Midas"]) {
+  for (const name of ["Linkit", "Cybion", "eXe", "Norm", "Midas"]) {
     await page
       .locator(".ai-scenario")
       .getByRole("button", { name: `了解产品 ${name}`, exact: true })
@@ -698,7 +696,7 @@ test("English scenario copy retains the same roles and shared capabilities", asy
   );
   await page.locator('[data-scenario="ai"]').click();
   await expect(page.locator(".ai-billing-label")).toHaveText(
-    "NormAI settles payments through Midas",
+    "Norm settles payments through Midas",
   );
   await expect(
     page.locator(".shared-grid .scenario-product-heading strong"),

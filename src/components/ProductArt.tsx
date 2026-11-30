@@ -38,7 +38,7 @@ export function ProductArt({ id }: { id: ProductId }) {
           </div>
         </div>
       )}
-      {id === "normai" && (
+      {id === "norm" && (
         <div className="model-sculpture">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <i
@@ -49,7 +49,7 @@ export function ProductArt({ id }: { id: ProductId }) {
             />
           ))}
           <span className="model-core" />
-          <span className="art-label">MANY MODELS. ONE INTERFACE.</span>
+          <span className="art-label">MANY MODELS. ONE KEY.</span>
         </div>
       )}
       {id === "exe" && (

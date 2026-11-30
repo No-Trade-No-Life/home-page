@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-Graphite, warm off-white, and acid-lime highlights; large editorial typography and a procedural silver/green torus. Eight featured product nodes float around the illustration without presenting a mandatory order; Docs, Tickets, Meeting, and AutoLabs stay on the page as ordinary cards. The □ Linkit / △ Cybion / ○ NormAI / ✕ eXe identities remain, Docs uses a D glyph, Tickets uses a ticket glyph, Meeting uses a camera glyph, AutoLabs uses a flask glyph, and Firma uses a round hemispherical dome mark. Original CSS/SVG artwork stays independent of an image service.
+Graphite, warm off-white, and acid-lime highlights; large editorial typography and a procedural silver/green torus. Eight featured product nodes float around the illustration without presenting a mandatory order; Docs, Tickets, Meeting, and AutoLabs stay on the page as ordinary cards. The □ Linkit / △ Cybion / ○ Norm / ✕ eXe identities remain, Docs uses a D glyph, Tickets uses a ticket glyph, Meeting uses a camera glyph, AutoLabs uses a flask glyph, and Firma uses a round hemispherical dome mark. Original CSS/SVG artwork stays independent of an image service.
 
 ## Firma logo
 
@@ -12,9 +12,9 @@ Firma's homepage mark is a **round hemispherical dome**, not a letter monogram. 
 
 ## Product model: overlapping views
 
-The twelve products are Linkit, Cybion, NormAI, eXe, Firma (Firmament), Midas, 1Exchange, HIT, Docs, Tickets, Meeting, and AutoLabs (a hosted research map for automated experiments, integrated with Cybion). Product cards introduce independent capabilities. Filters show **example participation**, not exclusive product categories:
+The twelve products are Linkit, Cybion, Norm, eXe, Firma (Firmament), Midas, 1Exchange, HIT, Docs, Tickets, Meeting, and AutoLabs (a hosted research map for automated experiments, integrated with Cybion). Product cards introduce independent capabilities. Filters show **example participation**, not exclusive product categories:
 
-- **Intelligent collaboration / 智能协作:** Linkit, Cybion, NormAI, eXe, Midas, Docs, Tickets, Meeting, AutoLabs.
+- **Intelligent collaboration / 智能协作:** Linkit, Cybion, Norm, eXe, Midas, Docs, Tickets, Meeting, AutoLabs.
 - **Fund investing / 基金投资:** Midas, Firma, Cybion, HIT, 1Exchange, Linkit.
 - **Shared capabilities / 跨场景能力:** Linkit and Midas.
 
@@ -26,7 +26,7 @@ The default **Open combinations** view shows the eight featured products in an u
 
 ### Intelligent collaboration
 
-Find people with Linkit, then collaborate through their Cybion agents. Cybion executes on real devices through eXe and obtains model access from NormAI; NormAI settles payments through Midas. The display branches at Cybion: eXe is not shown as a sequential caller of NormAI. The NormAI → Midas relationship is grouped explicitly.
+Find people with Linkit, then collaborate through their Cybion agents. Cybion executes on real devices through eXe and obtains model access from Norm; Norm settles payments through Midas. The display branches at Cybion: eXe is not shown as a sequential caller of Norm. The Norm → Midas relationship is grouped explicitly.
 
 ### Fund investing
 
