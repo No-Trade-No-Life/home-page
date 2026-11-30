@@ -2,7 +2,7 @@ import type { CopyKey } from "./copy";
 export type ProductId =
   | "linkit"
   | "cybion"
-  | "normai"
+  | "norm"
   | "exe"
   | "firma"
   | "midas"
@@ -78,18 +78,18 @@ export const products: Product[] = [
     features: ["cybion.f1", "cybion.f2", "cybion.f3"],
   },
   {
-    id: "normai",
-    name: "NormAI",
+    id: "norm",
+    name: "Norm",
     views: ["ai"],
-    domain: "normai.ntnl.io",
+    domain: "norm.ntnl.io",
     accent: "#89c8fa",
-    architecture: "rust-server",
+    architecture: "cf-workers",
     featured: true,
-    role: "normai.role",
-    title: "normai.title",
-    description: "normai.description",
-    detail: "normai.detail",
-    features: ["normai.f1", "normai.f2", "normai.f3"],
+    role: "norm.role",
+    title: "norm.title",
+    description: "norm.description",
+    detail: "norm.detail",
+    features: ["norm.f1", "norm.f2", "norm.f3"],
   },
   {
     id: "exe",

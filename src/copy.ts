@@ -52,15 +52,15 @@ export const zh = {
   "cybion.f1": "独立任务与对话管理",
   "cybion.f2": "跨设备 Worker 与工具调用",
   "cybion.f3": "上下文与消息生态集成",
-  "normai.role": "统一智能入口",
-  "normai.title": "多种智能，一个入口。",
-  "normai.description":
-    "连接模型供应与应用需求。统一访问、用量审计与美元计费，让智能触手可及。",
-  "normai.detail":
-    "NormAI 为兼容的模型上游提供统一访问入口。按应用管理 Consumer，按调用记录用量与费用，并通过 Midas 完成统一支付结算。",
-  "normai.f1": "模型访问与提供商管理",
-  "normai.f2": "应用级凭据与调用审计",
-  "normai.f3": "统一美元计费与 Midas 结算",
+  "norm.role": "可验证的 AI 中转",
+  "norm.title": "多种模型，一条钥匙。",
+  "norm.description":
+    "把兼容的模型上游收进一个 OpenAI 兼容端点：上游自备、按次计费，账本逐条可查。",
+  "norm.detail":
+    "Norm 是一个 Serverless 的 AI 中转站：一个 Cloudflare Worker 加一个 D1，仓库里不放任何上游密钥。身份是浏览器本地持有的 Ed25519 密钥，消费用独立的 sk-norm-… Token；请求与响应不留存，每个上游的 base_url 与构建哈希都公开可核验，美元计费经 Midas 结算。",
+  "norm.f1": "一个 OpenAI 兼容端点，四种方言互通",
+  "norm.f2": "BYOK 上游管理与公共池兜底",
+  "norm.f3": "逐请求隔离记账与 Midas 结算",
   "exe.role": "跨设备执行",
   "exe.title": "把设备，交给智能。",
   "exe.description":
@@ -91,9 +91,9 @@ export const zh = {
   "meeting.role": "会议与转写",
   "meeting.title": "会开完，纪要已经在。",
   "meeting.description":
-    "多人音视频、逐段转写与 AI 摘要。媒体走 Cloudflare Realtime，文字走 NormAI。",
+    "多人音视频、逐段转写与 AI 摘要。媒体走 Cloudflare Realtime，文字走 Norm。",
   "meeting.detail":
-    "Meeting 是一个基于 Cloudflare Realtime 的最小视频会议：WebRTC 媒体由 RealtimeKit 的 SFU 与 TURN 承载，Worker 只负责签发加入令牌。浏览器按人声切片上传到 R2，D1 保存索引，NormAI 逐段转写并按需生成摘要；静音不产生上传与调用。",
+    "Meeting 是一个基于 Cloudflare Realtime 的最小视频会议：WebRTC 媒体由 RealtimeKit 的 SFU 与 TURN 承载，Worker 只负责签发加入令牌。浏览器按人声切片上传到 R2，D1 保存索引，Norm 逐段转写并按需生成摘要；静音不产生上传与调用。",
   "meeting.f1": "多人音视频，媒体由 Cloudflare Realtime 承载",
   "meeting.f2": "按人声切片转写，静音不计费",
   "meeting.f3": "转写与 AI 摘要解耦",
@@ -186,9 +186,9 @@ export const zh = {
   "connection.open.caption": "十二个独立产品 · 按目标自由组合",
   "connection.ai.title": "先找到人，再让分身协作。",
   "connection.ai.description":
-    "在 Linkit 找到合适的人，由各自的 Cybion 分身展开协作。Cybion 用 eXe 在真实设备上执行，通过 NormAI 获得智能供应；NormAI 再通过 Midas 完成支付结算。",
+    "在 Linkit 找到合适的人，由各自的 Cybion 分身展开协作。Cybion 用 eXe 在真实设备上执行，通过 Norm 获得智能供应；Norm 再通过 Midas 完成支付结算。",
   "connection.ai.resources": "Cybion 按任务连接执行能力与智能供应",
-  "connection.ai.billing": "NormAI 通过 Midas 支付结算",
+  "connection.ai.billing": "Norm 通过 Midas 支付结算",
   "connection.ai.linkit.label": "找到人",
   "connection.ai.linkit.body": "发现彼此，建立联系，把协作带入对话。",
   "connection.ai.cybion.label": "分身协作",
@@ -196,11 +196,11 @@ export const zh = {
   "connection.ai.exe.label": "设备执行",
   "connection.ai.exe.body":
     "把签名调用投递到已授权的设备上执行，结果密封回传。",
-  "connection.ai.normai.label": "智能供应",
-  "connection.ai.normai.body":
+  "connection.ai.norm.label": "智能供应",
+  "connection.ai.norm.body":
     "为 Cybion 提供兼容的模型访问，并记录调用用量与费用。",
   "connection.ai.midas.label": "支付结算",
-  "connection.ai.midas.body": "承接 NormAI 的美元计费结算，支付由用户授权。",
+  "connection.ai.midas.body": "承接 Norm 的美元计费结算，支付由用户授权。",
   "connection.fund.title": "从募集资金，到基金运营。",
   "connection.fund.description":
     "Midas 承接募资收款，Firma 提供数据，Cybion 开展研究并形成生产策略，HIT 执行实盘交易；随后在 1Exchange 创建和管理基金，通过 Linkit 进行投资者沟通管理。",
@@ -293,15 +293,15 @@ export const en: Record<CopyKey, string> = {
   "cybion.f1": "Independent tasks and conversations",
   "cybion.f2": "Cross-device workers and tools",
   "cybion.f3": "Context and messaging integrations",
-  "normai.role": "UNIFIED INTELLIGENCE",
-  "normai.title": "Many models. One entry point.",
-  "normai.description":
-    "Connect model providers and applications through unified access, usage auditing, and dollar-denominated billing.",
-  "normai.detail":
-    "NormAI is a unified gateway for compatible model providers. Manage application-specific consumers, audit usage and costs per request, and settle payments through Midas.",
-  "normai.f1": "Model access and provider management",
-  "normai.f2": "App credentials and request auditing",
-  "normai.f3": "USD billing and Midas settlement",
+  "norm.role": "VERIFIABLE AI RELAY",
+  "norm.title": "Many models. One key.",
+  "norm.description":
+    "Bring compatible model upstreams behind one OpenAI-compatible endpoint: your own keys, per-request billing, and a ledger you can audit.",
+  "norm.detail":
+    "Norm is a serverless AI relay: one Cloudflare Worker and one D1, with no upstream keys in the repository. Identity is an Ed25519 key held in the browser and consumption is a standalone sk-norm-… token. Requests and responses are never stored, every upstream base_url and the build hash are publicly verifiable, and USD billing settles through Midas.",
+  "norm.f1": "One OpenAI-compatible endpoint, four dialects bridged",
+  "norm.f2": "BYOK upstreams with a shared pool fallback",
+  "norm.f3": "Per-request isolation and Midas settlement",
   "exe.role": "CROSS-DEVICE EXECUTION",
   "exe.title": "Devices, meet intelligence.",
   "exe.description":
@@ -332,9 +332,9 @@ export const en: Record<CopyKey, string> = {
   "meeting.role": "MEETINGS & TRANSCRIPTS",
   "meeting.title": "The meeting ends. The notes are ready.",
   "meeting.description":
-    "Multi-party video, segment-by-segment transcription, and AI summaries. Media on Cloudflare Realtime, text through NormAI.",
+    "Multi-party video, segment-by-segment transcription, and AI summaries. Media on Cloudflare Realtime, text through Norm.",
   "meeting.detail":
-    "Meeting is a minimal video meeting built on Cloudflare Realtime: WebRTC media rides RealtimeKit's SFU and TURN, while the Worker only signs join tokens. The browser uploads voice segments to R2, D1 keeps the index, and NormAI transcribes each segment and summarizes on demand. Silence produces no upload and no model call.",
+    "Meeting is a minimal video meeting built on Cloudflare Realtime: WebRTC media rides RealtimeKit's SFU and TURN, while the Worker only signs join tokens. The browser uploads voice segments to R2, D1 keeps the index, and Norm transcribes each segment and summarizes on demand. Silence produces no upload and no model call.",
   "meeting.f1": "Multi-party video over Cloudflare Realtime",
   "meeting.f2": "Voice-segment transcription; silence is never billed",
   "meeting.f3": "Transcription and AI summaries stay decoupled",
@@ -433,10 +433,10 @@ export const en: Record<CopyKey, string> = {
     "TWELVE INDEPENDENT PRODUCTS · COMBINE FOR YOUR GOAL",
   "connection.ai.title": "Find the people. Let their agents collaborate.",
   "connection.ai.description":
-    "Find people through Linkit and collaborate through their Cybion agents. Cybion executes on real devices through eXe and draws model access from NormAI. NormAI settles payments through Midas.",
+    "Find people through Linkit and collaborate through their Cybion agents. Cybion executes on real devices through eXe and draws model access from Norm. Norm settles payments through Midas.",
   "connection.ai.resources":
     "Cybion connects execution and intelligence as the task requires",
-  "connection.ai.billing": "NormAI settles payments through Midas",
+  "connection.ai.billing": "Norm settles payments through Midas",
   "connection.ai.linkit.label": "FIND PEOPLE",
   "connection.ai.linkit.body":
     "Discover people, make contact, and bring collaboration into a conversation.",
@@ -446,12 +446,12 @@ export const en: Record<CopyKey, string> = {
   "connection.ai.exe.label": "DEVICE EXECUTION",
   "connection.ai.exe.body":
     "Deliver signed calls to authorized devices and return sealed results.",
-  "connection.ai.normai.label": "INTELLIGENCE SUPPLY",
-  "connection.ai.normai.body":
+  "connection.ai.norm.label": "INTELLIGENCE SUPPLY",
+  "connection.ai.norm.body":
     "Provide compatible model access to Cybion, with per-request usage and cost records.",
   "connection.ai.midas.label": "PAYMENT SETTLEMENT",
   "connection.ai.midas.body":
-    "Settle NormAI’s USD billing through payments authorized by the user.",
+    "Settle Norm’s USD billing through payments authorized by the user.",
   "connection.fund.title": "From collecting capital to operating a fund.",
   "connection.fund.description":
     "Midas handles capital collection, Firma provides data, and Cybion supports research into production strategies. HIT executes live trades; create and manage the fund in 1Exchange, then coordinate investor communication through Linkit.",

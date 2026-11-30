@@ -39,7 +39,7 @@ const networkOrder: ProductId[] = [
   "exe",
   "hit",
   "midas",
-  "normai",
+  "norm",
   "exchange",
   "cybion",
 ];
@@ -183,11 +183,11 @@ function IntelligentScenario({ t, onSelect }: ScenarioProps) {
             onSelect={onSelect}
           />
         </div>
-        <div className="ai-model-billing" data-relation="normai-midas">
+        <div className="ai-model-billing" data-relation="norm-midas">
           <ScenarioProduct
-            id="normai"
-            label="connection.ai.normai.label"
-            description="connection.ai.normai.body"
+            id="norm"
+            label="connection.ai.norm.label"
+            description="connection.ai.norm.body"
             t={t}
             onSelect={onSelect}
           />
