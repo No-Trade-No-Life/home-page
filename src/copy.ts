@@ -55,12 +55,12 @@ export const zh = {
   "norm.role": "可验证的 AI 中转",
   "norm.title": "多种模型，一条钥匙。",
   "norm.description":
-    "把兼容的模型上游收进一个 OpenAI 兼容端点：上游自备、按次计费，账本逐条可查。",
+    "把兼容的模型上游收进一个 OpenAI 兼容端点：上游自备、逐请求记账，Token 费 100% 转给提供方。",
   "norm.detail":
-    "Norm 是一个 Serverless 的 AI 中转站：一个 Cloudflare Worker 加一个 D1，仓库里不放任何上游密钥。身份是浏览器本地持有的 Ed25519 密钥，消费用独立的 sk-norm-… Token；请求与响应不留存，每个上游的 base_url 与构建哈希都公开可核验，美元计费经 Midas 结算。",
+    "Norm 是一个 Serverless 的 AI 中转与 P2P 模型市场：一个 Cloudflare Worker 加一个 D1，仓库里不放任何上游密钥。身份是浏览器本地持有的 Ed25519 密钥，消费用独立的 sk-norm-… Token；请求与响应不留存，每个上游的 base_url 与构建哈希都公开可核验。账本用整数纳美元逐请求记账：Gas 按实际 Cloudflare 成本收（1.0× 成本价），Token 费 100% 转给上游提供方；充值与提现走 Base 主网不可升级的 USDC 金库，全站资金公开验资。",
   "norm.f1": "一个 OpenAI 兼容端点，四种方言互通",
-  "norm.f2": "BYOK 上游管理与公共池兜底",
-  "norm.f3": "逐请求隔离记账与 Midas 结算",
+  "norm.f2": "BYOK 上游与逐型号公开上架",
+  "norm.f3": "纳美元逐请求记账与 Base USDC 出入金",
   "exe.role": "跨设备执行",
   "exe.title": "把设备，交给智能。",
   "exe.description":
@@ -186,9 +186,10 @@ export const zh = {
   "connection.open.caption": "十二个独立产品 · 按目标自由组合",
   "connection.ai.title": "先找到人，再让分身协作。",
   "connection.ai.description":
-    "在 Linkit 找到合适的人，由各自的 Cybion 分身展开协作。Cybion 用 eXe 在真实设备上执行，通过 Norm 获得智能供应；Norm 再通过 Midas 完成支付结算。",
+    "在 Linkit 找到合适的人，由各自的 Cybion 分身展开协作。Cybion 用 eXe 在真实设备上执行，通过 Norm 获得智能供应；每次调用按纳美元逐请求记账。",
   "connection.ai.resources": "Cybion 按任务连接执行能力与智能供应",
-  "connection.ai.billing": "Norm 通过 Midas 支付结算",
+  "connection.ai.billing":
+    "Norm 逐请求记账：Gas 付给 Norm，Token 费 100% 归上游提供方",
   "connection.ai.linkit.label": "找到人",
   "connection.ai.linkit.body": "发现彼此，建立联系，把协作带入对话。",
   "connection.ai.cybion.label": "分身协作",
@@ -199,8 +200,6 @@ export const zh = {
   "connection.ai.norm.label": "智能供应",
   "connection.ai.norm.body":
     "为 Cybion 提供兼容的模型访问，并记录调用用量与费用。",
-  "connection.ai.midas.label": "支付结算",
-  "connection.ai.midas.body": "承接 Norm 的美元计费结算，支付由用户授权。",
   "connection.fund.title": "从募集资金，到基金运营。",
   "connection.fund.description":
     "Midas 承接募资收款，Firma 提供数据，Cybion 开展研究并形成生产策略，HIT 执行实盘交易；随后在 1Exchange 创建和管理基金，通过 Linkit 进行投资者沟通管理。",
@@ -296,12 +295,12 @@ export const en: Record<CopyKey, string> = {
   "norm.role": "VERIFIABLE AI RELAY",
   "norm.title": "Many models. One key.",
   "norm.description":
-    "Bring compatible model upstreams behind one OpenAI-compatible endpoint: your own keys, per-request billing, and a ledger you can audit.",
+    "Bring compatible model upstreams behind one OpenAI-compatible endpoint: your own keys, per-request billing, and token fees that go 100% to the provider.",
   "norm.detail":
-    "Norm is a serverless AI relay: one Cloudflare Worker and one D1, with no upstream keys in the repository. Identity is an Ed25519 key held in the browser and consumption is a standalone sk-norm-… token. Requests and responses are never stored, every upstream base_url and the build hash are publicly verifiable, and USD billing settles through Midas.",
+    "Norm is a serverless AI relay and peer-to-peer model market: one Cloudflare Worker and one D1, with no upstream keys in the repository. Identity is an Ed25519 key held in the browser and consumption is a standalone sk-norm-… token. Requests and responses are never stored, and every upstream base_url and the build hash are publicly verifiable. The ledger keeps integer nanodollars per request: Gas is billed at actual Cloudflare cost (1.0×, no margin) while token fees pass 100% to the upstream provider. Deposits and withdrawals run through an immutable USDC vault on Base, with public reserve attestation.",
   "norm.f1": "One OpenAI-compatible endpoint, four dialects bridged",
-  "norm.f2": "BYOK upstreams with a shared pool fallback",
-  "norm.f3": "Per-request isolation and Midas settlement",
+  "norm.f2": "BYOK upstreams with per-model public listings",
+  "norm.f3": "Nanodollar per-request billing and Base USDC rails",
   "exe.role": "CROSS-DEVICE EXECUTION",
   "exe.title": "Devices, meet intelligence.",
   "exe.description":
@@ -433,10 +432,11 @@ export const en: Record<CopyKey, string> = {
     "TWELVE INDEPENDENT PRODUCTS · COMBINE FOR YOUR GOAL",
   "connection.ai.title": "Find the people. Let their agents collaborate.",
   "connection.ai.description":
-    "Find people through Linkit and collaborate through their Cybion agents. Cybion executes on real devices through eXe and draws model access from Norm. Norm settles payments through Midas.",
+    "Find people through Linkit and collaborate through their Cybion agents. Cybion executes on real devices through eXe and draws model access from Norm. Every call is billed per request in nanodollars.",
   "connection.ai.resources":
     "Cybion connects execution and intelligence as the task requires",
-  "connection.ai.billing": "Norm settles payments through Midas",
+  "connection.ai.billing":
+    "Per-request billing: Gas to Norm, token fees 100% to the upstream provider",
   "connection.ai.linkit.label": "FIND PEOPLE",
   "connection.ai.linkit.body":
     "Discover people, make contact, and bring collaboration into a conversation.",
@@ -449,9 +449,6 @@ export const en: Record<CopyKey, string> = {
   "connection.ai.norm.label": "INTELLIGENCE SUPPLY",
   "connection.ai.norm.body":
     "Provide compatible model access to Cybion, with per-request usage and cost records.",
-  "connection.ai.midas.label": "PAYMENT SETTLEMENT",
-  "connection.ai.midas.body":
-    "Settle Norm’s USD billing through payments authorized by the user.",
   "connection.fund.title": "From collecting capital to operating a fund.",
   "connection.fund.description":
     "Midas handles capital collection, Firma provides data, and Cybion supports research into production strategies. HIT executes live trades; create and manage the fund in 1Exchange, then coordinate investor communication through Linkit.",
