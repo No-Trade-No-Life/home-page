@@ -199,7 +199,9 @@ test("language menu, translated details, and persistent choice", async ({
     .locator(".product-grid")
     .getByRole("button", { name: "Discover product Norm" })
     .click();
-  await expect(page.getByRole("dialog")).toContainText("Midas settlement");
+  await expect(page.getByRole("dialog")).toContainText(
+    "immutable USDC vault on Base",
+  );
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -284,7 +286,7 @@ test("fund investing follows the six user-specified product roles", async ({
   }
 });
 
-test("intelligent collaboration branches at Cybion and settles Norm through Midas", async ({
+test("intelligent collaboration branches at Cybion and bills Norm per request", async ({
   page,
 }) => {
   await page.locator('[data-scenario="ai"]').click();
@@ -305,10 +307,9 @@ test("intelligent collaboration branches at Cybion and settles Norm through Mida
   expect(await productIds(".ai-context .scenario-product")).toEqual(["exe"]);
   expect(await productIds(".ai-model-billing .scenario-product")).toEqual([
     "norm",
-    "midas",
   ]);
   await expect(page.locator(".ai-billing-label")).toHaveText(
-    "Norm 通过 Midas 支付结算",
+    "Norm 逐请求记账：Gas 付给 Norm，Token 费 100% 归上游提供方",
   );
   await expect(
     page.locator(".shared-grid .scenario-product-heading strong"),
@@ -316,7 +317,7 @@ test("intelligent collaboration branches at Cybion and settles Norm through Mida
   await expect(page.locator(".scenario-view")).toContainText("设备执行");
   await expect(page.locator("body")).not.toContainText("智能社群");
   await expect(page.locator("body")).not.toContainText("智能写作");
-  for (const name of ["Linkit", "Cybion", "eXe", "Norm", "Midas"]) {
+  for (const name of ["Linkit", "Cybion", "eXe", "Norm"]) {
     await page
       .locator(".ai-scenario")
       .getByRole("button", { name: `了解产品 ${name}`, exact: true })
@@ -696,7 +697,7 @@ test("English scenario copy retains the same roles and shared capabilities", asy
   );
   await page.locator('[data-scenario="ai"]').click();
   await expect(page.locator(".ai-billing-label")).toHaveText(
-    "Norm settles payments through Midas",
+    "Per-request billing: Gas to Norm, token fees 100% to the upstream provider",
   );
   await expect(
     page.locator(".shared-grid .scenario-product-heading strong"),

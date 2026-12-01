@@ -183,23 +183,11 @@ function IntelligentScenario({ t, onSelect }: ScenarioProps) {
             onSelect={onSelect}
           />
         </div>
-        <div className="ai-model-billing" data-relation="norm-midas">
+        <div className="ai-model-billing" data-relation="norm-billing">
           <ScenarioProduct
             id="norm"
             label="connection.ai.norm.label"
             description="connection.ai.norm.body"
-            t={t}
-            onSelect={onSelect}
-          />
-          <ArrowRight
-            className="scenario-connector"
-            size={24}
-            aria-hidden="true"
-          />
-          <ScenarioProduct
-            id="midas"
-            label="connection.ai.midas.label"
-            description="connection.ai.midas.body"
             t={t}
             onSelect={onSelect}
           />

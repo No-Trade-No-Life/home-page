@@ -26,7 +26,7 @@ The default **Open combinations** view shows the eight featured products in an u
 
 ### Intelligent collaboration
 
-Find people with Linkit, then collaborate through their Cybion agents. Cybion executes on real devices through eXe and obtains model access from Norm; Norm settles payments through Midas. The display branches at Cybion: eXe is not shown as a sequential caller of Norm. The Norm → Midas relationship is grouped explicitly.
+Find people with Linkit, then collaborate through their Cybion agents. Cybion executes on real devices through eXe and obtains model access from Norm. Norm bills each call per request in nanodollars (Gas at cost, token fees passed to the upstream provider) and settles on-chain through its own immutable Base USDC vault, so the diagram shows Norm alone in the intelligence-supply slot. The display branches at Cybion: eXe is not shown as a sequential caller of Norm. Midas appears only as a shared capability, never as Norm's settlement path.
 
 ### Fund investing
 
